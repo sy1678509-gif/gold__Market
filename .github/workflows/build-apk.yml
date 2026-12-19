@@ -25,9 +25,13 @@ jobs:
 
       - name: Build APK
         run: |
+          sudo apt-get update && sudo apt-get install -y unzip
+          mkdir -p www extracted
+          unzip -o *.zip -d extracted
+          HTML_FILE=$(find extracted -name "*.html" | head -n 1)
+          echo "Found: $HTML_FILE"
+          cp "$HTML_FILE" www/index.html
           npm install -g @capacitor/cli
-          mkdir -p www
-          cp *.html www/index.html
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "GOLD MARKET" com.goldmarket.app --web-dir=www
