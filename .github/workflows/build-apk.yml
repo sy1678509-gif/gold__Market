@@ -26,9 +26,11 @@ jobs:
       - name: Build APK
         run: |
           npm install -g @capacitor/cli
+          mkdir -p www
+          cp *.html www/index.html
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "GOLD MARKET" com.goldmarket.app --web-dir=.
+          npx cap init "GOLD MARKET" com.goldmarket.app --web-dir=www
           npx cap add android
           npx cap sync
           cd android
